@@ -17,3 +17,80 @@ nanti dokumen planningnya akan digunakan oleh programmer atau model yang lebih m
 
 
 3. submit @issue.md sebagai github issue baru
+
+4. buatkan pull request ke branch main di github atas perubahan ini
+
+
+## Code GENERATION
+-> Menulis function /class
+-> Melakukan refactoring
+-> Melakukan perbaikan bug
+-> Menambahkan fitur baru
+-> Implementasi algoritma/logic 
+
+Exp 1
+Membuat tabel users 
+Membuat API untuk user registration
+Membuat tabel sessions
+membuat API untuk get current user
+membuat API untuk reset password (menggunakan refresh token)
+Membuat API untuk user login
+Membuat API untuk user logout
+
+
+propmt 1
+-> buatkan issue.md yang berisi perencanaan untuk nanti diimplemntasikan oleh junior praogramer atau model lebih murah
+
+isi dari planningnya adalah sebagai berikut
+buat table users:
+id integer auto increment
+name varchar 255 not null
+emai varchar 255 not null unique 
+password varchar 255 not null (password hash dari bcrypt)
+createdAt datetime default current_timestamp
+updatedAt datetime default current_timestamp on update current_timestamp
+
+Buatkan API unutk registrasi user baru
+endpoint : POST /api/users
+
+request body
+{
+    "name": "nendi",
+    "email": "[EMAIL_ADDRESS]",
+    "password": "[PASSWORD]"
+}
+
+response
+{
+    "message": "User created successfully"
+}
+
+response gagal
+{
+    "message": "User already exists"
+}
+
+Struktur folder di dalam src
+- routes : ini berisi routing elysia js
+- services : ini berisi logic atau controller
+- db : ini berisi konfigurasi database dan schema
+
+Struktur file
+- routes : 
+    user-routes.ts
+- services :
+    user-service.ts
+- db :
+    schemas/
+    index.ts
+
+Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini anggap nanti yang implementasikan junior programer atau model ai yang lebih murah.
+
+2. submit @issue.md sebagai github issue baru
+
+3. Buat Branch feature/user-registration
+
+4. implementsikan issue https://github.com/nndfeb/belajar-vibe-coding/issues/5
+
+
+5. commit dan buatkan PR ke branch main
