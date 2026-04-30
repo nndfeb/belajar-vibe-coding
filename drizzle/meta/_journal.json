@@ -8,6 +8,13 @@
       "when": 1777564585292,
       "tag": "0000_melted_mercury",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1777567656973,
+      "tag": "0001_steady_patriot",
+      "breakpoints": true
     }
   ]
 }
