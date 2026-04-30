@@ -46,3 +46,19 @@ export const getUserByToken = async (token: string) => {
 
   return user;
 };
+
+export const logoutUser = async (token: string) => {
+  const user = await db.query.users.findFirst({
+    where: eq(users.token, token),
+  });
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  await db.update(users)
+    .set({ token: null })
+    .where(eq(users.id, user.id));
+
+  return { data: "OK" };
+};
