@@ -8,7 +8,7 @@ export const userRoutes = new Elysia({ prefix: "/api" })
       return result;
     } catch (error: any) {
       if (error.message === "User already exists") {
-        set.status = 400; // Bisa 409 Conflict juga
+        set.status = 409; // Conflict (Sesuai rekomendasi review)
         return { message: "User already exists" };
       }
       set.status = 500;
@@ -21,15 +21,23 @@ export const userRoutes = new Elysia({ prefix: "/api" })
       password: t.String(),
     })
   })
-  .get("/users/me", async ({ headers, set }) => {
+  // Middleware untuk ekstraksi Bearer token (DRY Principle)
+  .derive(({ headers }) => {
     const authHeader = headers['authorization'];
-    
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      return {
+        token: authHeader.split(" ")[1]
+      };
+    }
+    return {
+      token: null
+    };
+  })
+  .get("/users/me", async ({ token, set }) => {
+    if (!token) {
       set.status = 401;
       return { error: "Unauthorized" };
     }
-
-    const token = authHeader.split(" ")[1];
 
     try {
       const user = await getUserByToken(token);
@@ -39,15 +47,11 @@ export const userRoutes = new Elysia({ prefix: "/api" })
       return { error: "Unauthorized" };
     }
   })
-  .delete("/users/logout", async ({ headers, set }) => {
-    const authHeader = headers['authorization'];
-    
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  .delete("/users/logout", async ({ token, set }) => {
+    if (!token) {
       set.status = 401;
       return { error: "Unauthorized" };
     }
-
-    const token = authHeader.split(" ")[1];
 
     try {
       const result = await logoutUser(token);
