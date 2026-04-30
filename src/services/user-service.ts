@@ -27,3 +27,22 @@ export const registerUser = async ({ name, email, password }: any) => {
 
   return { message: "User created successfully" };
 };
+
+export const getUserByToken = async (token: string) => {
+  const user = await db.query.users.findFirst({
+    where: eq(users.token, token),
+    columns: {
+      id: true,
+      name: true,
+      email: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  return user;
+};

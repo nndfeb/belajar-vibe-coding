@@ -93,4 +93,46 @@ Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini ang
 4. implementsikan issue https://github.com/nndfeb/belajar-vibe-coding/issues/5
 
 
-5. commit dan buatkan PR ke branch main
+5. commit dan buatkan PR (Pull Request) ke branch main
+
+6. kembali ke branch main pull terbaru
+
+
+--> Code Berkutnya
+
+buatkan issue.md yang berisi perencanaan untuk nanti diimplemntasikan oleh junior praogramer atau model lebih murah
+
+Buatkan API unutk Get user yang sudah login
+endpoint : GET /api/users/me
+Headers:
+- Authorization: Bearer <access_token> token adalah token yang ada di table usres
+
+response
+{
+    "data": {
+        id: "user id",
+        name: "nama user",
+        email: "email user",
+        createdAt: "tanggal dibuat",
+        updatedAt: "tanggal diupdate",
+    }
+}
+
+response gagal
+{
+    "error": "Unauthorized"
+}
+
+Struktur folder di dalam src
+- routes : ini berisi routing elysia js
+- services : ini berisi logic atau controller
+- db : ini berisi konfigurasi database dan schema
+
+Struktur file
+- routes : 
+    user-routes.ts
+- services :
+    user-service.ts
+
+
+Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini anggap nanti yang implementasikan junior programer atau model ai yang lebih murah.
