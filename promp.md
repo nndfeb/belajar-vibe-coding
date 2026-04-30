@@ -98,7 +98,9 @@ Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini ang
 6. kembali ke branch main pull terbaru
 
 
+buat branch baru bernama feature/get-current-user
 --> Code Berkutnya
+
 
 buatkan issue.md yang berisi perencanaan untuk nanti diimplemntasikan oleh junior praogramer atau model lebih murah
 
@@ -136,3 +138,44 @@ Struktur file
 
 
 Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini anggap nanti yang implementasikan junior programer atau model ai yang lebih murah.
+
+
+# Code Review (gunakan model yang berbeda)
+- Review code untuk best practice
+- Saran optimasi performa
+- Refactor code legacy
+- Menghindari celah keamanan
+
+
+buatkan issue.md yang berisi perencanaan untuk nanti diimplemntasikan oleh junior praogramer atau model lebih murah
+
+Buatkan API unutk Get user yang sudah login
+endpoint : Delete /api/users/logout
+Headers:
+- Authorization: Bearer <access_token> token adalah token yang ada di table usres
+
+response
+{
+    "data": "OK"
+}
+
+response gagal
+{
+    "error": "Unauthorized"
+}
+
+Struktur folder di dalam src
+- routes : ini berisi routing elysia js
+- services : ini berisi logic atau controller
+- db : ini berisi konfigurasi database dan schema
+
+Struktur file
+- routes : 
+    user-routes.ts
+- services :
+    user-service.ts
+
+
+Jelasakan tahapan-tahapan yang harus dilakukan untuk implementasi fiture ini anggap nanti yang implementasikan junior programer atau model ai yang lebih murah.
+
+
