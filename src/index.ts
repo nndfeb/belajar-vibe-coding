@@ -1,7 +1,9 @@
 import { Elysia } from "elysia";
+import { userRoutes } from "./routes/user-routes";
 
 const app = new Elysia()
-  .get("/", () => "Hello Elysia")
+  .use(userRoutes)
+  .get("/", () => "Hello Elysia Anjing")
   .get("/ping", () => "pong")
   .listen(3000);
 

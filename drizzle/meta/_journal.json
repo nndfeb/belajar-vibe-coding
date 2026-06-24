@@ -8,6 +8,27 @@
       "when": 1777564585292,
       "tag": "0000_melted_mercury",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1777567656973,
+      "tag": "0001_steady_patriot",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1777570167062,
+      "tag": "0002_last_thunderbolt",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1777570201436,
+      "tag": "0003_clever_black_knight",
+      "breakpoints": true
     }
   ]
 }
